@@ -1,0 +1,686 @@
+<!DOCTYPE html>
+<html lang="ur" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Happy New Year 2027 — Miss Shamoo 💗</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Naskh+Arabic:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+html{
+    scroll-behavior:smooth;
+}
+
+body{
+    min-height:100vh;
+    overflow-x:hidden;
+    color:#fff;
+    background:
+        radial-gradient(circle at 15% 10%, rgba(255,105,180,.18), transparent 28%),
+        radial-gradient(circle at 85% 20%, rgba(150,100,255,.18), transparent 30%),
+        radial-gradient(circle at 50% 90%, rgba(255,180,80,.12), transparent 30%),
+        linear-gradient(145deg,#090014,#160020,#080014);
+    font-family:"Noto Naskh Arabic",serif;
+}
+
+/* Stars */
+.stars{
+    position:fixed;
+    inset:0;
+    pointer-events:none;
+    z-index:0;
+}
+
+.star{
+    position:absolute;
+    width:3px;
+    height:3px;
+    border-radius:50%;
+    background:white;
+    opacity:.65;
+    animation:twinkle 2s infinite alternate;
+}
+
+@keyframes twinkle{
+    from{opacity:.15;transform:scale(.7);}
+    to{opacity:1;transform:scale(1.4);}
+}
+
+/* Falling hearts */
+.heart{
+    position:fixed;
+    top:-40px;
+    z-index:2;
+    pointer-events:none;
+    animation:fall linear forwards;
+    filter:drop-shadow(0 0 8px rgba(255,100,180,.7));
+}
+
+@keyframes fall{
+    0%{
+        transform:translateY(-50px) rotate(0deg);
+        opacity:0;
+    }
+    10%{opacity:.9;}
+    100%{
+        transform:translateY(110vh) rotate(360deg);
+        opacity:0;
+    }
+}
+
+/* Hero */
+.hero{
+    min-height:100vh;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    text-align:center;
+    padding:35px 20px;
+    position:relative;
+    z-index:3;
+}
+
+.hero-card{
+    width:min(700px,94%);
+    padding:45px 22px;
+    border:1px solid rgba(255,255,255,.18);
+    border-radius:35px;
+    background:rgba(255,255,255,.055);
+    backdrop-filter:blur(14px);
+    box-shadow:
+        0 0 50px rgba(255,70,170,.12),
+        inset 0 0 30px rgba(255,255,255,.025);
+    animation:appear 1.5s ease;
+}
+
+@keyframes appear{
+    from{
+        opacity:0;
+        transform:translateY(40px) scale(.95);
+    }
+    to{
+        opacity:1;
+        transform:translateY(0) scale(1);
+    }
+}
+
+.small-title{
+    font-family:"Playfair Display",serif;
+    font-size:18px;
+    color:#ffc5e7;
+    letter-spacing:3px;
+    margin-bottom:15px;
+}
+
+.hero h1{
+    font-family:"Playfair Display",serif;
+    font-size:clamp(42px,11vw,85px);
+    line-height:1.05;
+    background:linear-gradient(90deg,#fff,#ffd0ed,#fff0a8,#fff);
+    -webkit-background-clip:text;
+    color:transparent;
+    animation:shine 3s linear infinite;
+    background-size:250%;
+}
+
+@keyframes shine{
+    0%{background-position:0%;}
+    100%{background-position:250%;}
+}
+
+.name{
+    margin:18px 0;
+    font-size:clamp(30px,8vw,55px);
+    font-weight:700;
+    color:#ffb6df;
+    text-shadow:0 0 20px rgba(255,120,200,.5);
+}
+
+.hero p{
+    font-size:20px;
+    line-height:2;
+    color:#f8e8f2;
+}
+
+.scroll{
+    margin-top:35px;
+    font-size:16px;
+    color:#ffc8e7;
+    animation:bounce 1.5s infinite;
+}
+
+@keyframes bounce{
+    0%,100%{transform:translateY(0);}
+    50%{transform:translateY(9px);}
+}
+
+/* Sections */
+section{
+    position:relative;
+    z-index:3;
+    padding:75px 18px;
+}
+
+.section-title{
+    text-align:center;
+    font-size:34px;
+    color:#ffd0e9;
+    margin-bottom:45px;
+}
+
+.section-title span{
+    display:block;
+    font-family:"Playfair Display",serif;
+    direction:ltr;
+    font-size:15px;
+    color:#c9b7ff;
+    letter-spacing:3px;
+    margin-bottom:8px;
+}
+
+/* Poetry */
+.poetry-wrap{
+    max-width:800px;
+    margin:auto;
+}
+
+.poem{
+    margin:25px 0;
+    padding:28px 22px;
+    text-align:center;
+    border-radius:25px;
+    background:linear-gradient(
+        135deg,
+        rgba(255,255,255,.08),
+        rgba(255,100,190,.045)
+    );
+    border:1px solid rgba(255,255,255,.12);
+    box-shadow:0 12px 35px rgba(0,0,0,.18);
+    transition:.4s ease;
+}
+
+.poem:hover{
+    transform:translateY(-6px);
+    border-color:rgba(255,180,220,.4);
+    box-shadow:0 15px 45px rgba(255,70,170,.12);
+}
+
+.poem-number{
+    color:#ff9ed5;
+    font-size:14px;
+    margin-bottom:12px;
+}
+
+.poem p{
+    font-size:22px;
+    line-height:2.2;
+    color:#fff5fa;
+}
+
+/* Special message */
+.message{
+    max-width:800px;
+    margin:auto;
+    text-align:center;
+    padding:45px 25px;
+    border-radius:35px;
+    background:
+        linear-gradient(
+            135deg,
+            rgba(255,80,170,.12),
+            rgba(120,80,255,.10)
+        );
+    border:1px solid rgba(255,255,255,.15);
+}
+
+.message .emoji{
+    font-size:45px;
+    margin-bottom:20px;
+}
+
+.message h2{
+    font-size:35px;
+    color:#ffd0e9;
+    margin-bottom:20px;
+}
+
+.message p{
+    font-size:21px;
+    line-height:2.3;
+    color:#f9eaf4;
+}
+
+/* New year countdown style */
+.year-box{
+    text-align:center;
+    margin:30px auto 0;
+    max-width:600px;
+}
+
+.year{
+    font-family:"Playfair Display",serif;
+    font-size:clamp(60px,17vw,120px);
+    color:#fff;
+    text-shadow:
+        0 0 15px rgba(255,255,255,.3),
+        0 0 45px rgba(255,90,190,.25);
+}
+
+/* Fireworks */
+.firework{
+    position:absolute;
+    width:5px;
+    height:5px;
+    border-radius:50%;
+    background:#fff;
+    animation:firework 2.5s infinite;
+    opacity:0;
+}
+
+.f1{left:15%;top:25%;animation-delay:.4s;}
+.f2{right:15%;top:35%;animation-delay:1.2s;}
+.f3{left:50%;top:18%;animation-delay:1.9s;}
+
+@keyframes firework{
+    0%{
+        transform:scale(.1);
+        opacity:0;
+        box-shadow:none;
+    }
+    20%{
+        opacity:1;
+    }
+    60%{
+        transform:scale(1);
+        opacity:1;
+        box-shadow:
+        0 -70px 0 #ff8acb,
+        50px -50px 0 #ffd36e,
+        70px 0 0 #a98cff,
+        50px 50px 0 #ff8acb,
+        0 70px 0 #ffd36e,
+        -50px 50px 0 #a98cff,
+        -70px 0 0 #ff8acb,
+        -50px -50px 0 #ffd36e;
+    }
+    100%{
+        transform:scale(1.2);
+        opacity:0;
+    }
+}
+
+/* Footer */
+footer{
+    position:relative;
+    z-index:3;
+    text-align:center;
+    padding:65px 20px 90px;
+    color:#d9c6d2;
+}
+
+footer .big-heart{
+    font-size:42px;
+    animation:pulse 1.5s infinite;
+}
+
+@keyframes pulse{
+    0%,100%{transform:scale(1);}
+    50%{transform:scale(1.18);}
+}
+
+footer h3{
+    font-size:28px;
+    color:#ffb9df;
+    margin:15px 0;
+}
+
+footer p{
+    font-size:17px;
+    line-height:2;
+}
+
+/* Mobile */
+@media(max-width:600px){
+    .hero-card{
+        padding:40px 17px;
+        border-radius:28px;
+    }
+
+    .hero p{
+        font-size:18px;
+    }
+
+    .poem{
+        padding:25px 14px;
+    }
+
+    .poem p{
+        font-size:19px;
+        line-height:2.15;
+    }
+
+    .message p{
+        font-size:18px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="stars" id="stars"></div>
+
+<!-- Fireworks -->
+<div class="firework f1"></div>
+<div class="firework f2"></div>
+<div class="firework f3"></div>
+
+<!-- HERO -->
+<header class="hero">
+    <div class="hero-card">
+
+        <div class="small-title">A LITTLE NEW YEAR SURPRISE ✨</div>
+
+        <h1>Happy New Year</h1>
+
+        <div class="year">2027</div>
+
+        <div class="name">💗 Miss Shamoo 💗</div>
+
+        <p>
+            ایک نیا سال، نئی دعائیں،<br>
+            نئی خوشیاں اور ہماری خوبصورت دوستی کے نام… 🌸
+        </p>
+
+        <div class="scroll">
+            ↓ نیچے scroll کریں ↓
+        </div>
+
+    </div>
+</header>
+
+
+<!-- INTRO -->
+<section>
+    <div class="message">
+
+        <div class="emoji">🥺🫶🏻✨</div>
+
+        <h2>ایک چھوٹی سی بات…</h2>
+
+        <p>
+            سال بدلتے رہتے ہیں، وقت گزرتا رہتا ہے،
+            مگر کچھ لوگ ہماری زندگی میں اپنی ایک خاص جگہ بنا لیتے ہیں۔
+            <br><br>
+            یہ چھوٹا سا صفحہ ایک ایسی ہی خوبصورت دوستی کے نام ہے۔
+            <br><br>
+            <strong>Miss Shamoo 💗</strong>
+            <br>
+            دعا ہے کہ 2027 آپ کے لیے بے شمار خوشیاں لے کر آئے۔ 🌸
+        </p>
+
+    </div>
+</section>
+
+
+<!-- POETRY -->
+<section>
+
+    <div class="section-title">
+        <span>WORDS FROM THE HEART</span>
+        کچھ شعر آپ کے نام 🌸
+    </div>
+
+    <div class="poetry-wrap">
+
+        <div class="poem">
+            <div class="poem-number">01 ✨</div>
+            <p>
+                نئے سال کی پہلی دعا یہی رہے<br>
+                تمہاری ہر صبح خوشیوں سے بھری رہے
+            </p>
+        </div>
+
+        <div class="poem">
+            <div class="poem-number">02 💗</div>
+            <p>
+                کچھ لوگ مل کر بھی یاد نہیں رہتے<br>
+                کچھ دوست دور ہو کر بھی دل کے پاس رہتے ہیں
+            </p>
+        </div>
+
+        <div class="poem">
+            <div class="poem-number">03 🌸</div>
+            <p>
+                دعا ہے یہ سال تمہیں وہ سب عطا کرے<br>
+                جو تمہارا دل خاموشی سے مانگتا رہے
+            </p>
+        </div>
+
+        <div class="poem">
+            <div class="poem-number">04 🦋</div>
+            <p>
+                دوستی وہ نہیں جو وقت کے ساتھ بدل جائے<br>
+                دوستی وہ ہے جو وقت کے ساتھ اور خوبصورت ہو جائے
+            </p>
+        </div>
+
+        <div class="poem">
+            <div class="poem-number">05 🫶🏻</div>
+            <p>
+                گزرے ہوئے لمحوں کو مسکرا کر یاد رکھنا<br>
+                اور آنے والے دنوں کو دعاؤں کے ساتھ آباد رکھنا
+            </p>
+        </div>
+
+        <div class="poem">
+            <div class="poem-number">06 ✨</div>
+            <p>
+                نیا سال نئی روشنی لے کر آئے<br>
+                ہر اداس لمحہ خوشی میں بدل جائے
+            </p>
+        </div>
+
+        <div class="poem">
+            <div class="poem-number">07 💌</div>
+            <p>
+                رشتے لفظوں کے محتاج نہیں ہوتے<br>
+                کچھ لوگ خاموش رہ کر بھی خاص ہوتے ہیں
+            </p>
+        </div>
+
+        <div class="poem">
+            <div class="poem-number">08 🌙</div>
+            <p>
+                تیرے نصیب میں ہر خوشی لکھی جائے<br>
+                ہر دعا تیری قبولیت سے جڑی جائے
+            </p>
+        </div>
+
+        <div class="poem">
+            <div class="poem-number">09 🌷</div>
+            <p>
+                یہ سال تیرے چہرے کی مسکان بن جائے<br>
+                ہر دن تیری زندگی کا حسین عنوان بن جائے
+            </p>
+        </div>
+
+        <div class="poem">
+            <div class="poem-number">10 🖤</div>
+            <p>
+                دوستی میں حساب کتاب نہیں ہوتا<br>
+                جہاں خلوص ہو وہاں کوئی جواب نہیں ہوتا
+            </p>
+        </div>
+
+        <div class="poem">
+            <div class="poem-number">11 🎆</div>
+            <p>
+                پرانے غموں کو یہیں چھوڑ کر آگے بڑھنا<br>
+                نئے سال میں بس خوشیوں کو ساتھ رکھنا
+            </p>
+        </div>
+
+        <div class="poem">
+            <div class="poem-number">12 🤍</div>
+            <p>
+                سال نیا ہے، مگر دعا پرانی ہے<br>
+                تم خوش رہو، بس یہی ہماری کہانی ہے
+            </p>
+        </div>
+
+    </div>
+</section>
+
+
+<!-- SPECIAL MESSAGE -->
+<section>
+
+    <div class="section-title">
+        <span>FOR MISS SHAMOO</span>
+        ایک خاص پیغام 💌
+    </div>
+
+    <div class="message">
+
+        <div class="emoji">🌸🫂💗</div>
+
+        <h2>Miss Shamoo</h2>
+
+        <p>
+            کبھی کبھی زندگی میں کچھ لوگ ایسے مل جاتے ہیں
+            جن کے ساتھ گزرے ہوئے چھوٹے چھوٹے لمحے بھی
+            یادوں میں بڑی جگہ بنا لیتے ہیں۔
+            <br><br>
+
+            میری دعا ہے کہ آنے والا ہر دن
+            آپ کے لیے سکون، خوشی، کامیابی اور مسکراہٹ لے کر آئے۔
+            <br><br>
+
+            جو خواہش دل میں ہے وہ پوری ہو،
+            جو پریشانی ہے وہ دور ہو،
+            اور جو خواب آنکھوں میں ہیں
+            وہ حقیقت بن جائیں۔ ✨
+            <br><br>
+
+            <strong>
+                Happy New Year 2027, Miss Shamoo! 🎆💗
+            </strong>
+        </p>
+
+    </div>
+</section>
+
+
+<!-- FINAL -->
+<footer>
+
+    <div class="big-heart">💗</div>
+
+    <h3>ایک خوبصورت سال آپ کے نام</h3>
+
+    <p>
+        نئے سال کی ہر صبح امید بنے،<br>
+        ہر شام سکون بنے،<br>
+        ہر دن خوشی بنے،<br>
+        اور ہر لمحہ ایک خوبصورت یاد بن جائے۔ 🌸
+    </p>
+
+    <br>
+
+    <p>
+        Made with lots of prayers & friendship 🫶🏻<br>
+        <strong>For Miss Shamoo 💗</strong>
+    </p>
+
+    <br>
+
+    <p style="color:#9d8b99;">
+        ✨ 2027 ✨
+    </p>
+
+</footer>
+
+
+<script>
+
+/* Create stars */
+const stars = document.getElementById("stars");
+
+for(let i = 0; i < 90; i++){
+
+    const star = document.createElement("div");
+
+    star.className = "star";
+
+    star.style.left = Math.random()*100 + "%";
+    star.style.top = Math.random()*100 + "%";
+
+    star.style.animationDelay =
+        (Math.random()*3) + "s";
+
+    star.style.animationDuration =
+        (1.5 + Math.random()*2.5) + "s";
+
+    stars.appendChild(star);
+}
+
+
+/* Falling hearts */
+const emojis = ["💗","💖","💕","🌸","✨","🦋","🤍"];
+
+function createHeart(){
+
+    const heart = document.createElement("div");
+
+    heart.className = "heart";
+
+    heart.innerHTML =
+        emojis[Math.floor(Math.random()*emojis.length)];
+
+    heart.style.left = Math.random()*100 + "vw";
+
+    heart.style.fontSize =
+        (12 + Math.random()*18) + "px";
+
+    heart.style.animationDuration =
+        (5 + Math.random()*6) + "s";
+
+    document.body.appendChild(heart);
+
+    setTimeout(()=>{
+        heart.remove();
+    },11000);
+}
+
+setInterval(createHeart,650);
+
+
+/* Small welcome effect */
+window.addEventListener("load",()=>{
+
+    setTimeout(()=>{
+
+        for(let i=0;i<12;i++){
+
+            setTimeout(createHeart,i*100);
+        }
+
+    },500);
+
+});
+
+</script>
+
+</body>
+</html>
